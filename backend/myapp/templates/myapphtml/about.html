@@ -1,0 +1,20 @@
+{% extends "base.html" %} {% block content %}
+<h1>Driver Logging</h1>
+<div>
+
+        <form action="{% url 'about' %}" method="post">
+        {% csrf_token %}
+            {% for item in driver %}
+                <div class="form-group">
+                    <label for="item {{forloop.plate_num}}">Plate: </label>
+                    <input type="text" id="plate_num" name="plate" required>
+                </div>
+                <div class="form-group">
+                    <label for="item {{forloop.licence_no}}">licence No: </label>
+                    <input type="text" id="licence_no" name="licence" required>
+                </div>
+                {% endfor %}
+            <button type="submit" value='about'>Submit</button>
+    </form>
+</div>
+{% endblock  %}
